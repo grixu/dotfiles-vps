@@ -25,7 +25,7 @@ if [[ "$ID" != ubuntu || "$VERSION_ID" != 24.04 ]]; then
   exit 1
 fi
 
-for module in packages shell node agents config; do
+for module in packages 1password shell node agents config; do
   printf '\n== %s ==\n' "$module"
   bash "install/$module.sh"
 done

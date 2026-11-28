@@ -26,19 +26,6 @@ _dotfiles_editor() {
     command "$editor" "$@"
 }
 
-_dotfiles_backpass() {
-    local token=${CLAUDE_CODE_OAUTH_TOKEN:-}
-    if [[ -n "${BACKPASS_TOKEN_OP_REF:-}" ]]; then
-        token=$(command op read "$BACKPASS_TOKEN_OP_REF") || return
-    fi
-    CLAUDE_CODE_EXECUTABLE="$HOME/.local/bin/claude" \
-    CLAUDE_CONFIG_DIR="$HOME/.ccs/shared/context-groups/mg" \
-    CLAUDE_CODE_OAUTH_TOKEN="$token" \
-        command backpass --analysis-agent claude --analysis-model claude-sonnet-5-5 \
-            --analysis-effort medium --synthesis-agent claude \
-            --synthesis-model claude-opus-5-5 --synthesis-effort high "$@"
-}
-
 _cc_run_in_tab() {
     local runner=$1
     shift
