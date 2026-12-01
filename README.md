@@ -8,6 +8,8 @@ bash ~/.dotfiles/fresh.sh
 
 Skrypt instaluje pakiety systemowe, GitHub CLI, 1Password CLI, Oh My Zsh, NVM z Node.js 26, Corepack, pnpm, CCS, Claude Code, Codex oraz Herdr Core (`hc`). Podpina też `~/.zshrc` z aliasami i funkcjami dla kart Herdr. W razie potrzeby robi kopię poprzedniego `~/.zshrc`. Samą konfigurację powłoki można podpiąć poleceniem `bash ~/.dotfiles/fresh.sh --shell-only`.
 
+Katalog `bin/` trafia do `PATH` i zawiera `wt <nazwa> [gałąź]`, które tworzy worktree obok repozytorium i kopiuje do niego lokalne pliki, oraz `wt-clean`, które pozwala interaktywnie wybrać worktree do usunięcia.
+
 Po instalacji otwórz kartę z Zsh. Na nowym koncie skonfiguruj tożsamość Git i zaloguj się do usług, z których korzystasz.
 
 ```sh
